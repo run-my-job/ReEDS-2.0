@@ -3,27 +3,19 @@
 
 name: Documentation
 
-on: 
-# Triggers the workflow on push or pull request events but only for the "main" branch
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
-
+on: push
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-        with: 
+        with:
           fetch-depth: 1
           lfs: true
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v4
-        with: 
+        with:
           python-version: "3.11"
 
       - name: Install dependencies
@@ -50,7 +42,8 @@ jobs:
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        with: 
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' 
+          }}
+        with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: docs/build
